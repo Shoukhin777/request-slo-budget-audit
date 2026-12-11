@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "request-slo-budget-audit",
+  "title": "Request SLO Budget Audit",
+  "summary": "Calculate request-based service-level error budgets and burn rates from disjoint request observation windows using exact rational arithmetic.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "A target success rate expressed in basis points and disjoint half-open windows containing total and failed request counts.",
+    "outputs": "Total requests and failures, exact success rate, fractional allowed and remaining error budget, burn rate and objective status.",
+    "documentation": "README.md",
+    "limitations": "Request-weighted model; does not infer missing windows, latency objectives, retries, sampling bias, time-based availability or measurement correctness. Zero requests provide no evidence. A 100% objective has undefined burn rate but zero allowed failures."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "slo",
+    "sre",
+    "error-budget",
+    "observability",
+    "reliability",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Slo",
+    "#Sre",
+    "#ErrorBudget",
+    "#Observability",
+    "#Reliability",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Calculate request-based service-level error budgets and burn rates from disjoint request observation windows using exact rational arithmetic. Inputs: A target success rate expressed in basis points and disjoint half-open windows containing total and failed request counts. Outputs: Total requests and failures, exact success rate, fractional allowed and remaining error budget, burn rate and objective status. Limits: Request-weighted model; does not infer missing windows, latency objectives, retries, sampling bias, time-based availability or measurement correctness. Zero requests provide no evidence. A 100% objective has undefined burn rate but zero allowed failures.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

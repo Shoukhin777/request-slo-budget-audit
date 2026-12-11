@@ -1,0 +1,21 @@
+# Request SLO Budget Audit
+
+> Calculate request-based service-level error budgets and burn rates from disjoint request observation windows using exact rational arithmetic.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: A target success rate expressed in basis points and disjoint half-open windows containing total and failed request counts.
+- Output: Total requests and failures, exact success rate, fractional allowed and remaining error budget, burn rate and objective status.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Request-weighted model; does not infer missing windows, latency objectives, retries, sampling bias, time-based availability or measurement correctness. Zero requests provide no evidence. A 100% objective has undefined burn rate but zero allowed failures.
